@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - AnimateX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-blobs">
+  <!-- Header -->
+  <header class="reveal" data-d="1">
+    <a class="logo" href="index.html">
+      <div class="logo-mark">⚡</div>
+      <span>AnimateX</span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn primary" href="getstarted.html">Get Started</a>
+    </nav>
+  </header>
+
+  <!-- Page Content -->
+  <main style="max-width:1000px;margin:60px auto;padding:0 20px;">
+    <h1 class="reveal" data-d="1">Contact Us</h1>
+    <p class="reveal" data-d="2">We’d love to hear from you! Fill out the form below:</p>
+    
+    <!-- Contact Form -->
+    <form id="contactForm" class="reveal" data-d="3" style="margin-top:20px;display:grid;gap:16px;max-width:500px;">
+      <input type="text" id="name" placeholder="Your Name" required style="padding:12px;border-radius:8px;border:1px solid #ccc;">
+      <input type="email" id="email" placeholder="Your Email" required style="padding:12px;border-radius:8px;border:1px solid #ccc;">
+      <textarea id="message" placeholder="Your Message" rows="5" required style="padding:12px;border-radius:8px;border:1px solid #ccc;"></textarea>
+      <button type="submit" class="cta">Send Message</button>
+    </form>
+
+    <!-- Success message -->
+    <p id="responseMsg" style="margin-top:20px; font-weight:600; color:green;"></p>
+  </main>
+
+  <script src="script.js"></script>
+
+  <!-- Contact Form Script -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // prevent page reload
+      document.getElementById("responseMsg").innerText = "✅ Thank you! Your message has been received.";
+      this.reset(); // clear form fields
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animating Website – Project 3</title>
+  <meta name="description" content="A header/hero website with staggered CSS animations and a bit of JavaScript for reveal effects." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1021;
+      --bg-2:#12193a;
+      --text:#e9ecff;
+      --muted:#b3b9e6;
+      --brand:#7c9bff;
+      --accent:#6af0c9;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% 10%, #1a2456 0%, rgba(26,36,86,0) 60%),
+                  radial-gradient(800px 400px at 90% 20%, #133a34 0%, rgba(19,58,52,0) 55%),
+                  linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      overflow-x:hidden;
+    }
+
+    /* Decorative animated blobs */
+    .bg-blobs::before,
+    .bg-blobs::after{
+      content:""; position: absolute; inset:auto; width:46vmin; height:46vmin; border-radius:50%;
+      filter: blur(40px); opacity:.35; z-index:0; animation: float 16s ease-in-out infinite;
+    }
+    .bg-blobs::before{ background: conic-gradient(from 90deg, var(--brand), transparent); top:6%; left:-8%; }
+    .bg-blobs::after{ background: conic-gradient(from -30deg, var(--accent), transparent); right:-10%; top:18%; animation-duration:22s; }
+    @keyframes float{ 0%,100%{ transform: translateY(0) rotate(0deg);} 50%{ transform: translateY(-12px) rotate(8deg);} }
+
+    header{
+      position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:24px 20px; display:flex; align-items:center; justify-content:space-between;
+    }
+    .logo{ display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.5px; text-decoration:none; color:var(--text); }
+    .logo-mark{
+      width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background: linear-gradient(135deg, var(--brand), var(--accent));
+      box-shadow: var(--shadow);
+    }
+    nav{ display:flex; align-items:center; gap:18px; }
+    nav a{ position:relative; text-decoration:none; color:var(--muted); font-weight:600; font-size:14px; padding:8px 10px; border-radius:10px; opacity:.9; }
+    nav a:hover{ color:var(--text); }
+    .cta{ background: linear-gradient(135deg, var(--brand), var(--accent)); color:#051018; padding:10px 16px; border:none; border-radius:12px; font-weight:800; cursor:pointer; box-shadow: var(--shadow); }
+
+    /* Hero */
+    .hero{ position:relative; z-index:1; max-width:1200px; margin:40px auto 0; padding:20px; display:grid; grid-template-columns: 1.2fr 1fr; gap:40px; align-items:center; }
+    .title{ font-size: clamp(32px, 6vw, 64px); line-height:1.05; margin:0 0 16px; }
+    .lead{ color:var(--muted); font-size: clamp(16px, 2.2vw, 20px); margin:0 0 26px; }
+    .actions{ display:flex; gap:14px; flex-wrap:wrap; }
+    .btn{ display:inline-flex; align-items:center; gap:10px; background:#1b2248; color:var(--text); border:1px solid rgba(255,255,255,.08); padding:12px 16px; border-radius:12px; text-decoration:none; font-weight:700; box-shadow: var(--shadow); }
+    .btn.primary{ background: linear-gradient(135deg, var(--brand), var(--accent)); color:#08111c; }
+
+    /* Illustration card */
+    .card{ position:relative; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:24px; box-shadow: var(--shadow); overflow:hidden; }
+    .dots{ position:absolute; inset:auto; right:-30px; bottom:-30px; width:200px; height:200px; background: radial-gradient(#ffffff66 2px, transparent 3px) 0 0/18px 18px; opacity:.3; transform: rotate(15deg); }
+    .preview {
+  height: 280px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  background: linear-gradient(135deg,#101a3e,#0d2431);
+  border:1px solid rgba(255,255,255,.08);
+  overflow: hidden;
+  padding: 12px;
+}
+
+/* Common style for all shapes */
+.shape {
+  width: 90%;
+  height: 60px;
+  border-radius: 10px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Shape 1 */
+.shape.one {
+  background: linear-gradient(135deg, #6bffeb, #94a0f7);
+  animation-delay: 0s;
+}
+
+/* Shape 2 */
+.shape.two {
+  background: linear-gradient(135deg, #5c98e7, #9bf4fe);
+  animation-delay: 0.3s;
+}
+
+/* Shape 3 */
+.shape.three {
+  background: linear-gradient(135deg, #00b899, #55aaef);
+  animation-delay: 0.6s;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+
+    /* Floating shapes inside card */
+    .shape{ position:absolute; border-radius:14px; border:1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.06); filter: drop-shadow(0 6px 18px rgba(0,0,0,.4)); animation: bob 6s ease-in-out infinite; }
+    .shape.one{ width:160px; height:90px; left:18px; top:22px; animation-delay:.2s; }
+    .shape.two{ width:120px; height:60px; right:36px; top:70px; animation-delay:.9s; }
+    .shape.three{ width:190px; height:90px; left:60px; bottom:16px; animation-delay:1.6s; }
+    @keyframes bob{ 0%,100%{ transform: translateY(0)} 50%{ transform: translateY(-12px)} }
+
+    /* Staggered reveal animation */
+    .reveal{ opacity:0; transform: translateY(14px); }
+    .loaded .reveal{ animation: fadeUp .8s cubic-bezier(.22,1,.36,1) forwards; }
+    .reveal[data-d="1"]{ animation-delay:.1s }
+    .reveal[data-d="2"]{ animation-delay:.25s }
+    .reveal[data-d="3"]{ animation-delay:.45s }
+    .reveal[data-d="4"]{ animation-delay:.65s }
+    .reveal[data-d="5"]{ animation-delay:.85s }
+    @keyframes fadeUp{ to{ opacity:1; transform:none } }
+
+    /* Scroll reveal (for elements with .reveal-on-scroll) */
+    .reveal-on-scroll{ opacity:0; transform: translateY(16px); transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .7s ease; }
+    .reveal-on-scroll.is-visible{ opacity:1; transform:none }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce){
+      .bg-blobs::before,.bg-blobs::after,.shape{ animation:none !important }
+      .loaded .reveal{ animation:none; opacity:1; transform:none }
+      .reveal-on-scroll{ transition: none; opacity:1; transform:none }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; gap:28px; }
+      .preview{ height:220px }
+    }
+  </style>
+</head>
+<body class="bg-blobs">
+  <header class="reveal" data-d="1" aria-label="Site header">
+    <a class="logo" href="#">
+      <div class="logo-mark" aria-hidden="true">⚡</div>
+      <span>AnimateX</span>
+    </a>
+    <nav>
+      <a class="reveal" data-d="2" href="index.html">Home</a>
+      <a class="reveal" data-d="2" href="features.html">Features</a>
+      <a class="reveal" data-d="3" href="work.html">Work</a>
+      <a class="reveal" data-d="4" href="contact.html">Contact</a>
+      <a class="btn primary" href="getstarted.html">Get Started</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Hero">
+      <div>
+        <h1 class="title reveal" data-d="1">Build <span style="background:linear-gradient(135deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;">Animated</span> Headers with CSS + JS</h1>
+        <p class="lead reveal" data-d="2">We will animate multiple elements with CSS keyframes, then add simple JavaScript for staggered delays and scroll-triggered reveals. Smooth, accessible, and responsive.</p>
+        <div class="actions reveal" data-d="3">
+          <a class="btn primary" href="startdemo.html">Start the Demo</a>
+          <a class="btn" href="#how">See How It Works</a>
+        </div>
+        <div class="reveal" data-d="4" style="margin-top:22px; opacity:.8">Scroll ↓</div>
+      </div>
+
+      <aside class="card reveal" data-d="2" aria-label="Animated preview">
+        <div class="preview">
+          <div class="shape one"></div>
+          <div class="shape two"></div>
+          <div class="shape three"></div>
+        </div>
+        <div class="dots" aria-hidden="true"></div>
+      </aside>
+    </section>
+
+    <!-- Extra content to show scroll reveal -->
+    <section id="features" class="reveal-on-scroll" style="max-width:1000px;margin:70px auto;padding:0 20px;">
+      <h2 style="margin:0 0 12px">What this project includes</h2>
+      <ul style="margin:0;padding-left:18px;color:var(--muted);line-height:1.9">
+        <li>Animated decorative background blobs</li>
+        <li>Staggered entrance animations for header and hero</li>
+        <li>Reusable <code>.reveal-on-scroll</code> utility for later sections</li>
+        <li>Accessible, responsive layout with reduced-motion support</li>
+      </ul>
+    </section>
+
+    <section id="how" class="reveal-on-scroll" style="max-width:1000px;margin:60px auto 120px;padding:0 20px;">
+      <h2 style="margin:0 0 12px">How it works</h2>
+      <ol style="margin:0;padding-left:18px;color:var(--muted);line-height:1.9">
+        <li>Give elements the class <code>reveal</code> and set <code>data-d</code> (1..5) for delays.</li>
+        <li>On page load we add <code>.loaded</code> to <code>&lt;body&gt;</code> so CSS animations play once.</li>
+        <li>For sections farther down, use <code>.reveal-on-scroll</code> which toggles when visible.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <p>© 2025 My Project. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Add .loaded to trigger initial staggered animations
+    window.addEventListener('DOMContentLoaded', function(){
+      document.body.classList.add('loaded');
+    });
+
+    // Simple scroll reveal using IntersectionObserver
+    (function(){
+      const els = document.querySelectorAll('.reveal-on-scroll');
+      if(!('IntersectionObserver' in window)){
+        els.forEach(el=>el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          }
+        })
+      },{ threshold:.18 });
+      els.forEach(el=>io.observe(el));
+    })();
+  </script>
+</body>
+</html>

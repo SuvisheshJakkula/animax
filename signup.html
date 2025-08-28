@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .signup-container {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      background: #fff;
+      text-align: center;
+    }
+    .signup-container h1 {
+      margin-bottom: 20px;
+    }
+    .signup-container form input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .signup-container .btn {
+      width: 100%;
+      margin-top: 15px;
+    }
+    .captcha-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0;
+    }
+    .captcha-code {
+      font-weight: bold;
+      font-size: 18px;
+      padding: 5px 10px;
+      background: #f3f3f3;
+      border-radius: 6px;
+      letter-spacing: 3px;
+    }
+    .social-login {
+      margin: 15px 0;
+    }
+    .social-login button {
+      width: 48%;
+      margin: 5px 1%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+    }
+    .google { background: #DB4437; }
+    .facebook { background: #4267B2; }
+    .github { background: #333; }
+    .linkedin { background: #0077B5; }
+    .signin-link {
+      margin-top: 15px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+     <a class="logo" href="index.html">
+      <div class="logo-mark">⚡</div>
+      <span>AnimateX</span>
+    </a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="work.html">Work</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn primary" href="getstarted.html">Get Started</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="signup-container">
+      <h1>Create Account</h1>
+      <form onsubmit="signupUser(event)">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+        <input type="password" id="password" placeholder="Create Password" required>
+        
+        <!-- Captcha -->
+        <div class="captcha-box">
+          <span class="captcha-code" id="captchaCode"></span>
+          <button type="button" onclick="generateCaptcha()">↻</button>
+        </div>
+        <input type="text" id="captchaInput" placeholder="Enter Captcha" required>
+        
+        <button type="submit" class="btn">Sign Up</button>
+      </form>
+
+      <div class="social-login">
+        <button class="google">Google</button>
+        <button class="facebook">Facebook</button>
+        <button class="github">GitHub</button>
+        <button class="linkedin">LinkedIn</button>
+      </div>
+
+      <a href="signup.html" class="signin-link">Already have an account? Sign in</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 My Project. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Generate random captcha
+    function generateCaptcha() {
+      let chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 5; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById("captchaCode").innerText = code;
+    }
+
+    // Signup function
+    function signupUser(event) {
+      event.preventDefault();
+      let captchaCode = document.getElementById("captchaCode").innerText;
+      let captchaInput = document.getElementById("captchaInput").value;
+
+      if (captchaCode !== captchaInput.toUpperCase()) {
+        alert("Invalid captcha. Please try again.");
+        generateCaptcha();
+        return;
+      }
+
+      // Save user data (temporary in localStorage)
+      localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("userName", document.getElementById("name").value);
+
+      // Show success and redirect
+      alert("Signup Successful! Login Successful 🎉");
+      window.location.href = "index.html";
+    }
+
+    // Initialize captcha
+    generateCaptcha();
+  </script>
+</body>
+</html>
